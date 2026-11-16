@@ -2,7 +2,7 @@
 
 隨機出生在世界上 173 個國家與地區之一，或選擇一段「台灣人生」，依真實統計走完只有一次的人生。
 
-**線上玩：https://jackycheung0408.github.io/life-simulator/**
+**線上玩：https://jackycheung0408.github.io/life-sim/**
 
 ## 兩種玩法
 - **世界：** 依各國出生人數（或人口）抽出生地，可選過去（1960 年代）、現在、未來的世界
@@ -24,3 +24,6 @@
 
 ## 追思館
 玩家走完一生後可以直接在網站內分享，不需要帳號；其他人可以點蠟燭。資料存在 Supabase 的 `lives` 資料表，公開金鑰只能讀取、新增和點蠟燭，不能修改或刪除。不恰當的內容請到 Supabase 後台的 Table Editor → `lives` 刪除該列。
+
+## 兄弟 repo
+足球員模擬器 `football-life`、小豬鎮與入口導覽頁 `life-simulator`；三個遊戲共用同一個 Supabase 專案。

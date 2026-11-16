@@ -5,8 +5,8 @@
 <meta property="og:site_name" content="人生模擬器">
 <meta property="og:title" content="人生模擬器｜你會出生在哪裡？">
 <meta property="og:description" content="隨機出生在 173 國，或活一次台灣人生。聯考、當兵、北漂、921……每個人的一生都不一樣。">
-<meta property="og:type" content="website"><meta property="og:url" content="https://jackycheung0408.github.io/life-simulator/">
-<meta property="og:image" content="https://jackycheung0408.github.io/life-simulator/og.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jackycheung0408.github.io/life-sim/">
+<meta property="og:image" content="https://jackycheung0408.github.io/life-sim/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="人生模擬器：像素風的液晶螢幕小人和人生血條">
 <meta property="og:locale" content="zh_TW">
@@ -262,7 +262,7 @@ body{font-size:15px;line-height:1.6}
 <p class="mut">v1.0 · 免費人生模擬 · 依 170 個國家與地區的公開統計概估 · 15 歲以上</p>
 <h1>人生模擬器</h1>
 <p id="plays" class="mut" style="margin:0"></p>
-<p><button onclick="location.href='football/'" style="background:#2f8a3e;color:#fff;border:3px solid #05050f;box-shadow:3px 3px 0 #05050f;padding:6px 12px;font-weight:700">⚽ 新遊戲：足球員模擬器 ▶</button> <button onclick="location.href='town/'" style="background:#e0779b;color:#fff;border:3px solid #05050f;box-shadow:3px 3px 0 #05050f;padding:6px 12px;font-weight:700">🐷 新遊戲：小豬鎮（和朋友一起住）</button></p><p class="blink" style="font-family:var(--px);font-size:.7rem;color:var(--y)">— 按下「出生」開始 —</p>
+<p><button onclick="location.href='https://jackycheung0408.github.io/football-life/'" style="background:#2f8a3e;color:#fff;border:3px solid #05050f;box-shadow:3px 3px 0 #05050f;padding:6px 12px;font-weight:700">⚽ 新遊戲：足球員模擬器 ▶</button> <button onclick="location.href='https://jackycheung0408.github.io/life-sim/town/'" style="background:#e0779b;color:#fff;border:3px solid #05050f;box-shadow:3px 3px 0 #05050f;padding:6px 12px;font-weight:700">🐷 新遊戲：小豬鎮（和朋友一起住）</button></p><p class="blink" style="font-family:var(--px);font-size:.7rem;color:var(--y)">— 按下「出生」開始 —</p>
 <p>此刻每秒約有四個嬰兒誕生，你會是其中一個，一路活到最後。出生在哪、父母是誰，你沒得選——當初的你也一樣。</p>
 <div class="grid card"><div><span class="big" id="born">0</span><div class="mut">你打開本頁後出生的嬰兒</div></div><div><span class="big" id="died">0</span><div class="mut">同一段時間離世的人</div></div></div>
 <div class="card"><b>今日主題：</b><span id="theme"></span><div class="mut">今天出生的人生都會遇到和這個主題有關的事件。</div></div>
@@ -404,7 +404,7 @@ function renderHalls(){
   $("shared").innerHTML=list.slice(0,6).map(s=>`<div class="card"><b>${esc(s.name)}</b> <span class="mut">${esc(s.country)} · ${esc(s.data?.sex||"")} · ${s.age}歲 · ${new Date(s.created_at).toLocaleDateString()}</span><p>${esc(s.data?.story||"")}</p>${s.words?`<p>「${esc(s.words)}」</p>`:""}</div>`).join("");
  }).catch(()=>{$("memorial").textContent="暫時讀不到追思館。"});
 }
-const REPO="jackycheung0408/life-simulator";
+const REPO="jackycheung0408/life-sim";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 renderHalls();
 
@@ -784,7 +784,7 @@ async function finish(){playHit("finish");
  sibEnd.innerHTML=S.map(s=>`<div class="card"><b>${s.name}</b> <span class="mut">${s.c.name} · ${s.sex} · ${s.age}歲</span><p>${story(s)}</p></div>`).join("");
 }
 $("shareBtn").onclick=async()=>{
- const url="https://jackycheung0408.github.io/life-simulator/",text=`我在人生模擬器裡活了一次：${P.name}，${P.c.tw?"台灣"+P.c.tw.county:P.c.name}，${P.c.y0}–${P.c.y0+P.age}，享年 ${P.age} 歲。你會出生在哪裡？`;
+ const url="https://jackycheung0408.github.io/life-sim/",text=`我在人生模擬器裡活了一次：${P.name}，${P.c.tw?"台灣"+P.c.tw.county:P.c.name}，${P.c.y0}–${P.c.y0+P.age}，享年 ${P.age} 歲。你會出生在哪裡？`;
  try{if(navigator.share){await navigator.share({title:"人生模擬器",text,url});return}await navigator.clipboard.writeText(text+" "+url);toast("已複製分享文字和網址")}catch{toast("可以複製網址分享："+url)}
 };
 save.onclick=()=>{
