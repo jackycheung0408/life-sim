@@ -147,6 +147,11 @@ function causeOf(L){
   if(L.sex=="女"&&low)add("孕產併發症",2);if(!low)add("癌症",1.5);if(L.alcohol)add("酒精相關疾病",2)}
  else if(a<70){add("缺血性心臟病",3);add("中風",2.5);add("癌症",rich?4:2);add("糖尿病",1.5);if(low)add("結核病",1.5);if(L.smoke)add("肺癌",3);if(L.alcohol)add("肝硬化",2)}
  else{add("缺血性心臟病",4);add("中風",3);add("慢性肺病",L.smoke?3:1.5);add(rich?"失智症":"下呼吸道感染",rich?3:2);add("癌症",rich?3:1.5);add("衰老",2)}
+ if(c.tw){const yd=c.y0+a; // 台灣特有的死因權重（機車、肝病、腎病、早年肺結核、疫情）
+  if(a>=15&&a<45)add("機車事故",3.5);
+  if(a>=40&&a<75){add("肝癌",yd<2010?2.5:1.2);add("慢性腎臟病",1.5)}
+  if(yd<1980&&a<60)add("肺結核",2);
+  if(yd>=2021&&yd<=2023)add("新冠肺炎",a>=60?3:.6)}
  return wpick(w,x=>x[1])[0];
 }
 

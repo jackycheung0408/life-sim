@@ -342,14 +342,15 @@ body{font-size:15px;line-height:1.6}
 <button id="mpill" class="pri hide">有一個抉擇在等你 ▴</button>
 
 <script src="countries.js?v=77"></script>
-<script src="events.js?v=83"></script>
+<script src="events.js?v=84"></script>
 <script src="life.js?v=80"></script>
 <script src="pixel.js?v=76"></script>
 <script src="story.js?v=81"></script>
-<script src="realism.js?v=80"></script>
+<script src="realism.js?v=81"></script>
 <script src="events2.js?v=81"></script>
-<script src="taiwan.js?v=81"></script>
+<script src="taiwan.js?v=82"></script>
 <script src="foreshadow.js?v=76"></script>
+<script src="taiwan2.js?v=82"></script>
 <script>
 const CUR={"新台幣":32,"港幣":7.8,"人民幣":7.2,"美元":1,"澳門幣":8,"新加坡元":1.35,"令吉":4.6};
 const PPP={"新台幣":15,"港幣":6,"人民幣":3.6,"美元":1,"澳門幣":5.5,"新加坡元":0.9,"令吉":1.6}; // 體感換算
@@ -719,7 +720,7 @@ async function year(L){
  if(isP&&Q[L.age])await reflect();
  L.hist[L.age]=L.happy;
  clampStats(L); // 事件、故事、擬真各階段加減分之後，統一把四項屬性夾回 0～100，再算死亡率
- if(R()<mortality(L)){L.alive=false;L.cause=causeOf(L);say(L,`因${L.cause}離開了人世。`)}
+ if(R()<mortality(L)){L.alive=false;L.cause=causeOf(L);say(L,`因${L.cause}離開了人世。`);if(L.c.tw)twDeath(L)}
 }
 
 // 進度條：每一幀往目標值靠近，看起來是連續滑動

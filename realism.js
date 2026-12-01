@@ -283,7 +283,7 @@ function deathCard(L){
  return `<div class="dc">
   <div class="dc-top"><div><div class="dc-title">人生證書</div><div class="dc-mut">CERTIFICATE OF A LIFE</div></div><div class="dc-seal">${L.age<5?"夭折":L.age<L.ex-15?"早逝":"圓滿"}</div></div>
   <div class="bc-id"><canvas id="endAvatar" width="80" height="80"></canvas><div><div class="dc-mut">姓名</div><div class="bc-name">${L.name}</div><div class="dc-years">${c.y0} — ${c.y0+L.age}</div><div class="bc-tags dc-tags"><span>${L.sex=="男"?"♂":"♀"} ${place}</span><span>${title(L)}</span></div></div></div>
-  <p class="dc-line">${L.age} 歲時因${L.cause||"衰老"}離開人世，${diff>=0?`比當地平均壽命多活了 ${diff} 年`:`比當地平均壽命早了 ${-diff} 年`}。</p>
+  <p class="dc-line">${L.age} 歲時因${L.cause||"衰老"}離開人世，${diff>=0?`比當地平均壽命多活了 ${diff} 年`:`比當地平均壽命早了 ${-diff} 年`}。</p>${c.tw?`<p class="dc-line" style="margin-top:-4px">${twCardLine(L)}</p>`:""}
   <div class="dc-grid">${cells.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
   <div class="dc-epi" id="dcEpi">${L.notes&&L.notes.length?"「"+esc(L.notes[L.notes.length-1].replace(/^\d+歲：/,""))+"」":"在下方留一句話給這個人，會刻在這裡。"}</div>
  </div>`;

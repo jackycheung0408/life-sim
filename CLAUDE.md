@@ -9,7 +9,7 @@
 > 三個遊戲共用同一個 Supabase 專案 `gerqdagicybtyilihvvm`（各 repo 的 `supabase/` 只放自己那一份 SQL，見 `docs/supabase-shared.md`）和同一個網站網域（`jackycheung0408.github.io`，所以瀏覽器的 localStorage 存檔跨 repo 仍共用；各遊戲的鍵都有前綴 `life-`／`fb-`／`town-`，不要改名）。
 
 ## 檔案分工
-- **人生模擬器**（根目錄）：`index.html`（含死亡率、年度流程 `year()`），主要邏輯在 `life.js`、`events.js`、`events2.js`、`story.js`、`foreshadow.js`、`realism.js`、`pixel.js`（像素人物畫面）；國家資料 `countries.js`、`taiwan.js`；測試 `node tests/life.js`（解析式不變量＋逐年檢查，約幾秒）、`node tests/life.js --deep`（3000 段人生對照各所得層、性別的平均死亡年齡，約 1～2 分鐘）；詳見下方「人生模擬器：校準與不變量」
+- **人生模擬器**（根目錄）：`index.html`（含死亡率、年度流程 `year()`），主要邏輯在 `life.js`、`events.js`、`events2.js`、`story.js`、`foreshadow.js`、`realism.js`、`pixel.js`（像素人物畫面）；國家資料 `countries.js`、`taiwan.js`、`taiwan2.js`（台灣擴充）；測試 `node tests/life.js`（解析式不變量＋逐年檢查，約幾秒）、`node tests/life.js --deep`（3000 段人生對照各所得層、性別的平均死亡年齡，約 1～2 分鐘）；詳見下方「人生模擬器：校準與不變量」
 
 ## 規則
 - 改了 js／css，要把 `index.html` 裡對應的 `?v=N` 加 1（快取）
@@ -34,6 +34,8 @@
 - 金錢：投資本金每年也被通膨吃掉（`investYear`）；朋友投資事件期望值略負；**開銷上限 76%～92% 收入的調適機制保留**（模擬過改成可赤字，1500 段人生 65 歲時 60～95% 的人負債 2～11 倍人均 GDP，不可行；目前 65 歲負債比：低所得 37～45%、中所得 24～32%、高所得 10～18%，改金錢機制前後用 `wealth` 類模擬對照）。
 - 還沒做（審查提到）：其他徵兵國家（以色列、新加坡、土耳其、北韓等）的兵役只有台灣與韓國有；`friends`（events.js 隨機好友）與 `pals`（realism.js 三位會疏遠過世的朋友）兩套朋友系統沒有合併，只讓「童年好友重逢」檢查 `pals`；事件沒有穩定 id（只靠索引規則）。
 
+
+- **台灣擴充（`taiwan2.js`，2026-12）**：`TW_HISTORY` 追加大事（鍵 = 年份＋第一句，不可重複）；`TW_MORE` 台灣專屬事件庫（年代／縣市／童年到老年，格式同 `MORE_EVENTS`，已發生記在 `L.twMoreSeen[索引]`，**只能加在最後**）；台灣伏筆接在 `SEEDS` 後；`twDeath`／`twCardLine` 是死後片段與證書文案；`causeOf` 對台灣加機車事故、肝癌、慢性腎臟病、肺結核（1980 前）、新冠肺炎（2021～23）。測試檢查事件格式、年代條件、縣市條件、死因。
 
 ## 改檔習慣
 - 中文 Python heredoc 容易出現編碼錯誤：先寫成 .py 檔，再用 `exec(compile(open(f,encoding="utf-8").read(),"p","exec"))` 執行

@@ -60,7 +60,7 @@ const TW_HISTORY=[
   local:{c:["花蓮縣"],p:.35,v:["0403 地震讓家附近的大樓傾斜，好幾天都不敢回家。"],e:{happy:-10,money:-.3}}},
 ];
 // 套用一件大事的效果
-function twApply(L,e){L.happy+=e.happy||0;L.health+=e.health||0;L.rel+=e.rel||0;if(e.inc)L.inc*=e.inc;if(e.money){const m=L.c.gdp*-e.money;L.money-=m;ledger(L,"災害損失",-m)}}
+function twApply(L,e){L.happy+=e.happy||0;L.know+=e.know||0;L.health+=e.health||0;L.rel+=e.rel||0;if(e.inc)L.inc*=e.inc;if(e.money){const m=L.c.gdp*-e.money;L.money-=m;ledger(L,"災害損失",-m)}}
 function twHistory(L,yr){
  for(const h of TW_HISTORY){const key=h.y+h.v[0];if(h.y!==yr||L.age<h.a||L.twSeen[key])continue;L.twSeen[key]=1;
   if(h.e.edu&&L.age<=15&&L.edu>=1&&L.edu<2)L.twFreeJunior=true;
@@ -96,7 +96,7 @@ async function twYear(L,f){
 
  // 升學：國中（1968 前要考初中）、高中聯考／會考、大學聯考／學測
  if(L.age==12&&L.edu>=1&&yr<1968&&!L.twFreeJunior){if(R()<.5+L.cls*.08+L.know/400){L.edu=2;say(L,"考上了初中。")}else say(L,"沒考上初中，小學畢業就去工作了。","1968 年以前，小學畢業要考試才能升初中。")}
- if(L.age==15&&L.edu>=2)await ask(L,yr<2014?"國中畢業，要考高中聯考了":"國中畢業，要參加會考了",[
+ if(L.age==15&&L.edu>=2)await ask(L,yr<2001?"國中畢業，要考高中聯考了":yr<2014?"國中畢業，要考基測了":"國中畢業，要參加會考了",[
    ["每天補習到晚上",()=>{L.know+=6;L.happy-=4;L.money-=c.gdp*.05;ledger(L,"補習費",-c.gdp*.05)},"知識↑ 幸福↓ · 補習費"],
    ["照自己的步調讀",()=>{L.know+=2}],
    ["讀高職，早點學技術",()=>{L.twVoc=true;L.know+=1;say(L,"選擇讀高職。")},"畢業後比較快就業"]],
@@ -150,4 +150,5 @@ async function twYear(L,f){
  if(L.parentAlive&&L.age>=45&&L.age<=65&&!L.twCare&&!L.careAsked&&R()<.06){L.twCare=true;L.careAsked=true;
   await ask(L,"爸媽年紀大了，需要有人照顧",[["請外籍看護",()=>{const cost=c.gdp*.25;L.money-=cost;ledger(L,"外籍看護",-cost);say(L,"請了一位印尼看護照顧爸媽。")},"每年一筆開銷"],["自己辭職照顧",()=>{L.job=null;L.caregiver=true;L.happy-=6;L.rel+=4;say(L,"辭掉工作，搬回家照顧爸媽。");sayHi(L,"曾辭職回家照顧年邁的父母。")},"沒收入 · 人際↑"],
    ["送去安養機構",()=>{const cost=c.gdp*.35;L.money-=cost;ledger(L,"安養機構",-cost);L.happy-=2},"開銷較大"]],"台灣在 2025 年進入超高齡社會，65 歲以上人口超過兩成。")}
+ await twMore(L);
 }
